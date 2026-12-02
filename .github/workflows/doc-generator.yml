@@ -17,7 +17,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v6 # checks out main branch to $GITHUB_WORKSPACE
+      - uses: actions/checkout@v6 # checks out main branch to github.workspace
         with:
           ref: main
       - name: Install Node.js
@@ -27,7 +27,7 @@ jobs:
       - name: Install Antora
         run: npm i antora
       - name: Generate Site
-        working-directory: ${{ GITHUB_WORKSPACE }}/doc
+        working-directory: ${{ github.workspace }}/doc
         run: npx antora generate antora-playbook.yml
       - name: Upload Artifacts
         uses: actions/upload-pages-artifact@v4
